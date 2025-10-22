@@ -1,0 +1,121 @@
+/**
+ * style.css
+ *
+ * Project: Personal Portfolio Card
+ * Description: The main stylesheet for the personal portfolio card website.
+ *             This file handles the layout, component styling, and overall look and feel.
+ */
+
+/* --- CSS Variables (Root) --- */
+/* Using variables for colors and spacing makes the theme easy to change. */
+:root {
+  --primary-color: #007bff; /* Blue for the button and accents */
+  --primary-hover-color: #0056b3;
+  --light-gray: #f8f9fa;
+  --medium-gray: #dee2e6;
+  --dark-gray: #6c757d;
+  --text-color: #212529;
+  --card-bg: #ffffff;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --card-border-radius: 12px;
+}
+
+/* --- Global Styles & Resets --- */
+/* A simple reset for consistent box model behavior and base styles. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--light-gray);
+
+  /* Flexbox properties to center the card */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* Ensure body takes full viewport height */
+  padding: 1rem;
+}
+
+
+/* --- Card Component --- */
+/* The main container for the portfolio information. */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--medium-gray);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-shadow);
+  padding: 2rem;
+  max-width: 350px;
+  width: 100%;
+  text-align: center;
+  overflow: hidden; /* Ensures content respects the border-radius */
+}
+
+/* Profile image styling */
+.card .profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%; /* Makes the image circular */
+  object-fit: cover;
+  border: 4px solid var(--card-bg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  margin: 0 auto 1rem;
+}
+
+/* Name/Title styling */
+.card .card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+/* Subtitle/Job role styling */
+.card .card-subtitle {
+  font-size: 1rem;
+  color: var(--dark-gray);
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+/* Description/Bio text */
+.card .card-text {
+  font-size: 0.95rem;
+  color: var(--dark-gray);
+  margin-bottom: 1.5rem;
+}
+
+
+/* --- Button Component --- */
+/* A reusable button style, specifically for the "Contact Me" button. */
+.btn {
+  display: inline-block;
+  font-weight: 500;
+  color: #ffffff;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--primary-color); /* Blue background as required */
+  border: 1px solid transparent;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  text-decoration: none; /* Removes underline from anchor tags */
+  transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* Hover and focus states for better accessibility and user experience */
+.btn:hover,
+.btn:focus {
+  background-color: var(--primary-hover-color);
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.4);
+  outline: none;
+}
